@@ -1,1 +1,55 @@
-PLACEHOLDER
+# Environment and secrets
+.env
+.env.*
+*.env
+config/local.php
+config/secrets.php
+
+# Logs
+*.log
+php_errors.log
+logs/
+error_log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Dependencies / build
+/vendor/
+node_modules/
+composer.lock
+
+# Uploads and runtime (keep structure, ignore contents)
+uploads/*
+!uploads/.gitkeep
+storage/*
+!storage/.gitkeep
+tmp/
+
+# Backups and archives
+*.zip
+*.tar.gz
+*.bak
+*.sql.gz
+admin/*.zip
+
+# Database tools (never leave publicly accessible)
+adminer*.php
+phpMyAdmin/
+
+# Test / cache
+.phpunit.result.cache
+__pycache__/
+*.pyc
+
+# Sensitive or leaked data
+.i5935/
+i5934/
+i6090/
+creds.log
+*.sqlite
