@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Sitemap: https://thegables.co.sz/sitemap.xml
+
+# Directories
+Disallow: /php/
+Disallow: /sandbox/
+
+# Files
+Disallow: /admin/
+Disallow: /includes/

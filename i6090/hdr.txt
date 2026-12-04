@@ -1,0 +1,15 @@
+HTTP/1.1 303 Moved Temporarily
+Cache-Control: no-cache, no-store, must-revalidate, proxy-revalidate
+Pragma: no-cache
+Last-Modified: Sun, 25 Oct 2026 21:09:32 GMT
+Expires: Sun, 18 Oct 2026 21:09:32 GMT
+Server: Axigen-Webadmin
+Content-Type: text/html; charset=utf-8
+Date: Sun, 25 Oct 2026 21:09:32 GMT
+Referrer-Policy: no-referrer
+Set-Cookie: _hadmin=dc55f717e0502015a51728cbfeecc034;Path=/;Version=1;SameSite=Strict;HttpOnly
+Location: /?_h=79c9b62ebf355bd32f6f3da4197d1dc2
+Cache: no-cache
+Pragma: no-cache
+Connection: Close
+

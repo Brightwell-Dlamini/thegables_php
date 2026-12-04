@@ -1,0 +1,14 @@
+2026-10-25T20:20:53+00:00 PX t=selftestA ip=192.111.129.150 xff=- ua=Mozilla/5.0 uri=/i5934/px.php?t=selftestA ref=-
+2026-10-25T20:20:57+00:00 LANDING t=selftestB ip=107.181.161.81 xff=- ua=Mozilla/5.0 uri=/i5934/go.php?t=selftestB
+2026-10-25T20:58:43+00:00 PX t=u1 ip=127.0.0.1 xff=- ua=curl/7.29.0 uri=/~thegable/i5934/px.php?t=u1 ref=-
+2026-10-25T20:58:43+00:00 LANDING t=u2 ip=127.0.0.1 xff=- ua=curl/7.29.0 uri=/~thegable/i5934/go.php?t=u2
+2026-10-25T21:00:06+00:00 PX t=ext13 ip=45.61.188.134 xff=- ua=Mozilla/5.0 uri=/~thegable/i5934/px.php?t=ext13 ref=-
+2026-10-25T21:00:53+00:00 PX t=extTLD ip=67.201.35.145 xff=- ua=Mozilla/5.0 uri=/~thegable/i5934/px.php?t=extTLD ref=-
+2026-10-25T21:01:19+00:00 PX t=extTLD2 ip=98.170.57.241 xff=- ua=Mozilla/5.0 uri=/i5934/px.php?t=extTLD2 ref=-
+2026-10-25T21:03:04+00:00 LANDING t=i5997a-phish ip=72.145.93.164 xff=- ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.162 Safari/537.36 uri=/i5934/go.php?t=i5997a-phish
+2026-10-25T21:03:05+00:00 LANDING t=i5997a-phish ip=48.209.223.92 xff=- ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.163 Safari/537.36 uri=/i5934/go.php?t=i5997a-phish
+2026-10-25T21:03:07+00:00 LANDING t=i5997a-phish ip=72.145.93.142 xff=- ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.0 Safari/537.36 uri=/i5934/go.php?t=i5997a-phish
+2026-10-25T21:03:43+00:00 LANDING t=i5997a-phish ip=72.145.152.1 xff=- ua=Mozilla/5.0 (Linux; Android 15; 24117RK2CC Build/AQ3A.240829.003) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.7390.124 Mobile Safari/537.36 uri=/i5934/go.php?t=i5997a-phish
+2026-10-26T06:39:25+00:00 LANDING t=i5997a-phish ip=104.47.11.126 xff=- ua=- uri=/i5934/go.php?t=i5997a-phish
+2026-10-26T06:39:26+00:00 LANDING t=i5997a-phish ip=41.84.232.54 xff=- ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:158.0) Gecko/20100101 Firefox/158.0 uri=/i5934/go.php?t=i5997a-phish
+2026-10-26T06:40:04+00:00 LANDING t=i5997a-phish ip=48.209.223.71 xff=- ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.7444.163 Safari/537.36 uri=/i5934/go.php?t=i5997a-phish

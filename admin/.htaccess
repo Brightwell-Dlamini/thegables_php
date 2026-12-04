@@ -1,0 +1,87 @@
+# ============================================================
+# Admin folder security + configuration
+# ============================================================
+
+# --- Force HTTPS on all admin URLs ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- Default page ---
+DirectoryIndex index.php dashboard.php
+
+# --- Block access to sensitive file extensions ---
+# These are files an admin folder should NEVER serve publicly.
+<FilesMatch "\.(sql|bak|log|ini|env|md|txt|sh|lock|yml|yaml|json|config)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Block access to hidden dotfiles (.htaccess, .git, .env, etc.) ---
+<FilesMatch "^\.">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Block backup and temp files ---
+<FilesMatch "(^#.*#|\.(bak|config|dist|fla|inc|ini|log|psd|sh|sql|sw[op]|old|orig|save|swo|tmp|~)$|~$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Block access to debug/test/temp files (explicitly) ---
+<FilesMatch "^(_make_admin|_test|_debug|test|debug|info)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# --- Disable directory listing ---
+Options -Indexes
+
+# --- Block bad bots from scraping admin ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_USER_AGENT} (libwww-perl|wget|python|nikto|curl|scan|java|winhttp|clshttp|loader) [NC]
+    RewriteRule .* - [F,L]
+</IfModule>
+
+# --- Disable PHP execution inside uploads subfolder (if you ever create one) ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.(php|phtml|php3|php4|php5|php7|php8|phps)$ - [F,L]
+</IfModule>
+
+# --- Security headers ---
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Prevents admin pages from being cached by shared proxies
+    Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
+</IfModule>
+
+# --- Error pages (optional, will use default if files don't exist) ---
+ErrorDocument 403 /admin/login.php
+ErrorDocument 404 /admin/dashboard.php

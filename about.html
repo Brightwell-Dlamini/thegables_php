@@ -1,0 +1,554 @@
+<?php include_once('./include/head.php'); ?>
+
+<body>
+    <?php include_once('./include/nav.php'); ?>
+    <style>
+        .banner {
+            height: 900px;
+            background-image: url('./img/thegables-entrance.jpg');
+            min-width: 100vw;
+            max-height: 40vh;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+        }
+
+        h2 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #f5f5f5;
+            padding: 30px 60px;
+            font-size: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+            overflow: hidden;
+        }
+
+        h2:before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            bottom: 2px;
+            width: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        h2 span:nth-child(1) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to top, #85d32c, #17ff49);
+            animation: animate1 2s linear infinite;
+        }
+
+        @keyframes animate1 {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        h2 span:nth-child(2) {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to top, #85d32c, #17ff49);
+            animation: animate2 2s linear infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes animate2 {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        h2 span:nth-child(3) {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(to top, #85d32c, #17ff49);
+            animation: animate3 2s linear infinite;
+        }
+
+        @keyframes animate3 {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        h2 span:nth-child(4) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to top, #85d32c, #17ff49);
+            animation: animate4 2s linear infinite;
+            animation-delay: 1s;
+        }
+
+        @keyframes animate4 {
+            0% {
+                transform: translateY(100%);
+            }
+
+            100% {
+                transform: translateY(-100%);
+            }
+        }
+    </style>
+    <div class="banner relative">
+        <h2 class="banner__header absolute top-1/2">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>About Us
+        </h2>
+    </div>
+    <main class="max-w-7xl mx-auto">
+
+        <div class="mt-5 ">
+            <h3 class="bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-gray-500 text-4xl font-semibold py-8 text-center">
+                Welcome to The Gables Shopping Center
+            </h3>
+            <p class="mb-5 text-center max-w-5xl mx-auto">
+                The Gables Shopping Center is a retail and office development, situated in a superb, convenient location, close to two national parks. The center is in close proximity to Mbabane, Matsapha and Manzini. and is well connected with public transport and plenty of accommodation options in the vicinity.
+                <br><br>
+                The Gables Shopping Center is a value and convenience inspired shopping destination located in the heart of Shebas Rocks, Ezulwini in The Kingdom of Eswatini. Home to a variety of well-known convenient stores, restaurants, a cinema, banks and a variety of retail stores to make shopping more memorable!
+                <br><br>
+                The Gables Shopping Centre offers free and secure parking to shoppers with a total area of 24, 115.31 m² retail space and is home to over 96 stores. In addition to a vast array of local and international brands, the Shopping Centre has uniquely identified court areas that make easy shopping navigation, as well as exceptional access, location, and visibility. The architectural aspects of the Shopping Centre of choice demonstrate the Dutch Style architecture that sets the mood, sectioned with a commendable experience in finding all you need, to provide customers and Clients with a worthy experience.
+                <br><br>
+                Whether you're visiting for a romantic getaway, or a family vacation, The Gables Shopping Center provides a tranquil setting and top-notch facilities to cater to your every need. Experience the perfect combination of shopping, entertainment, and dining at The Gables Shopping Center.
+                <br><br>
+                With big brands in our corridors like Clicks, Pick n Pay, Woolworths, and Shoprite, you can be sure that shopping at The Gables is everything you can expect and more. If you want to explore the world of fashion where various shops are available with the latest trending fashion styles from around the globe, our Shopping Centre is the best shopping destination for you.
+            </p>
+            <hr class="pt-2">
+            <div class="flex items-center justify-center flex-col">
+                <h3 class="bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-gray-500 text-5xl font-semibold py-4 text-center">
+                    Property Management
+                </h3>
+                <img src="./img/cbre-logo.png" alt="">
+                <p class="py-5 text-center">We are the market leader in commercial real estate services and investments. <br> With services, insights and data that span every dimension of the industry, <br>we create solutions for clients of every size, in every sector and across Africa & the Middle East.</p>
+            </div>
+            <style>
+                .bg-green {
+                    background-color: #00B074;
+                }
+
+                .header-carousel img {
+
+                    width: auto;
+                    height: 765px;
+                    object-fit: cover;
+                }
+
+                @media (max-width:320px) {
+                    .header-carousel img {
+
+                        width: auto;
+                        height: 265px;
+                        object-fit: cover;
+                    }
+                }
+
+                .our-team {
+                    text-align: center;
+                    overflow: hidden;
+                    position: relative;
+                }
+
+                .our-team img {
+                    width: 100%;
+                    height: auto;
+                }
+
+                .our-team .team-content {
+                    width: 100%;
+                    background: whitesmoke;
+                    color: #000;
+                    padding: 15px 0 10px 0;
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    z-index: 1;
+                    transition: all 0.3s ease 0s;
+                }
+
+                .our-team:hover .team-content {
+                    padding-bottom: 40px;
+                }
+
+                .our-team .team-content:before,
+                .our-team .team-content:after {
+                    content: "";
+                    width: 60%;
+                    height: 38px;
+                    background: whitesmoke;
+                    position: absolute;
+                    top: -18px;
+                    transform: rotate(15deg);
+                    z-index: -1;
+                }
+
+                .our-team .team-content:before {
+                    left: -3%;
+                }
+
+                .our-team .team-content:after {
+                    right: -3%;
+                    transform: rotate(-15deg);
+                }
+
+                .our-team .title {
+                    font-size: 20px;
+                    font-weight: 600;
+                    text-transform: capitalize;
+                    margin: 0 0 3px 0;
+                    position: relative;
+                }
+
+                .our-team .title:before,
+                .our-team .title:after {
+                    content: "";
+                    width: 7px;
+                    height: 93px;
+                    background: #00b074;
+                    position: absolute;
+                    top: -70px;
+                    z-index: -2;
+                    transform: rotate(-74deg);
+                }
+
+                .our-team .title:before {
+                    left: 32%;
+                }
+
+                .our-team .title:after {
+                    right: 32%;
+                    transform: rotate(74deg);
+                }
+
+                .our-team .post {
+                    display: block;
+                    font-size: 13px;
+                    text-transform: capitalize;
+                    margin-bottom: 8px;
+                }
+
+                .our-team .social-links {
+                    list-style: none;
+                    padding: 0 0 15px 0;
+                    margin: 0;
+                    position: absolute;
+                    bottom: -40px;
+                    right: 0;
+                    left: 0;
+                    transition: all 0.5s ease 0s;
+                }
+
+                .our-team:hover .social-links {
+                    bottom: 2px;
+                }
+
+                .our-team .social-links li {
+                    display: inline-block;
+                }
+
+                .our-team .social-links li a {
+                    display: block;
+                    font-size: 16px;
+                    color: #00b074;
+                    margin-right: 6px;
+                    transition: all 0.5s ease 0s;
+                }
+
+                .our-team .social-links li:last-child a {
+                    margin-right: 0;
+                }
+
+                .our-team .social-links li a:hover {
+                    color: #2b9bff;
+                }
+
+                @media only screen and (max-width: 990px) {
+                    .our-team {
+                        margin-bottom: 30px;
+                    }
+
+                    .our-team .team-content:before,
+                    .our-team .team-content:after {
+                        height: 50px;
+                        top: -24px;
+                    }
+
+                    .our-team .title:before,
+                    .our-team .title:after {
+                        top: -85px;
+                        height: 102px;
+                    }
+
+                    .our-team .title:before {
+                        left: 35%;
+                    }
+
+                    .our-team .title:after {
+                        right: 35%;
+                    }
+                }
+
+                @media only screen and (max-width: 767px) {
+
+                    .our-team .team-content:before,
+                    .our-team .team-content:after {
+                        height: 75px;
+                    }
+
+                    .our-team .team-content:before {
+                        transform: rotate(8deg);
+                    }
+
+                    .our-team .team-content:after {
+                        transform: rotate(-8deg);
+                    }
+
+                    .our-team .title:before,
+                    .our-team .title:after {
+                        width: 10px;
+                        top: -78px;
+                        height: 102px;
+                    }
+
+                    .our-team .title:before {
+                        left: 42.5%;
+                        transform: rotate(-82deg);
+                    }
+
+                    .our-team .title:after {
+                        right: 42.5%;
+                        transform: rotate(82deg);
+                    }
+                }
+
+                @media only screen and (max-width: 480px) {
+
+                    .our-team .title:before,
+                    .our-team .title:after {
+                        top: -83px;
+                    }
+                }
+
+                .site-heading h3 {
+                    display: block;
+                    font-weight: 700;
+                    margin-bottom: 10px;
+                    text-transform: uppercase;
+                }
+
+                .site-heading h3 span {
+                    color: #00b074;
+                }
+
+                .site-heading h4 {
+                    display: inline-block;
+                    padding-bottom: 20px;
+                    position: relative;
+                    text-transform: capitalize;
+                    z-index: 1;
+                }
+
+                .site-heading h4::before {
+                    background: #00b074 none repeat scroll 0 0;
+                    bottom: 0;
+                    content: "";
+                    height: 2px;
+                    left: 50%;
+                    margin-left: -25px;
+                    position: absolute;
+                    width: 50px;
+                }
+
+                .site-heading h3 span {
+                    color: #00b074;
+                }
+
+                .site-heading {
+                    margin-bottom: 60px;
+                    overflow: hidden;
+                    margin-top: -5px;
+                }
+
+                .cont {
+                    border: 1px solid gray;
+                    border-radius: 5px;
+                    margin: 10px;
+
+                }
+            </style>
+            <div>
+
+                <section class="py-6 dark:bg-gray-800 dark:text-gray-100">
+                    <div class="container p-4 mx-auto space-y-16 sm:p-10">
+                        <div class="space-y-4">
+                            <h4 class="bg-clip-text text-transparent bg-gradient-to-r from-green-500 to-gray-500 text-5xl font-semibold py-4 text-center">
+                                Meet Our Amazing Team
+                            </h4>
+                        </div>
+                        <div class="grid w-full grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+                            <div class="space-y-4">
+                                <img alt="" class="object-cover w-full h-56  mx-auto mb-4 bg-center rounded-lg dark:bg-gray-500" src="/img/Carol-Lee web.jpg">
+                                <div class="flex flex-col items-center">
+                                    <h4 class="text-xl font-semibold">Carol-Lee Payne</h4>
+                                    <p class="text-sm dark:text-gray-400">Property Manager</p>
+                                    <a href="mailto:Carol-Lee.Payne@cbreexcellerate.com" class="text-xs text-green-400 whitespace-nowrap">Carol-Lee.Payne@cbreexcellerate.com</a>
+                                    <p class="text-sm dark:text-gray-400">+268 7649 9589</p>
+                                    <div class="flex mt-2 space-x-2">
+                                       <!-- <a rel="noopener noreferrer" href="#" title="Twitter" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="currentColor" class="w-4 h-4">
+                                                <path d="M 50.0625 10.4375 C 48.214844 11.257813 46.234375 11.808594 44.152344 12.058594 C 46.277344 10.785156 47.910156 8.769531 48.675781 6.371094 C 46.691406 7.546875 44.484375 8.402344 42.144531 8.863281 C 40.269531 6.863281 37.597656 5.617188 34.640625 5.617188 C 28.960938 5.617188 24.355469 10.21875 24.355469 15.898438 C 24.355469 16.703125 24.449219 17.488281 24.625 18.242188 C 16.078125 17.8125 8.503906 13.71875 3.429688 7.496094 C 2.542969 9.019531 2.039063 10.785156 2.039063 12.667969 C 2.039063 16.234375 3.851563 19.382813 6.613281 21.230469 C 4.925781 21.175781 3.339844 20.710938 1.953125 19.941406 C 1.953125 19.984375 1.953125 20.027344 1.953125 20.070313 C 1.953125 25.054688 5.5 29.207031 10.199219 30.15625 C 9.339844 30.390625 8.429688 30.515625 7.492188 30.515625 C 6.828125 30.515625 6.183594 30.453125 5.554688 30.328125 C 6.867188 34.410156 10.664063 37.390625 15.160156 37.472656 C 11.644531 40.230469 7.210938 41.871094 2.390625 41.871094 C 1.558594 41.871094 0.742188 41.824219 -0.0585938 41.726563 C 4.488281 44.648438 9.894531 46.347656 15.703125 46.347656 C 34.617188 46.347656 44.960938 30.679688 44.960938 17.09375 C 44.960938 16.648438 44.949219 16.199219 44.933594 15.761719 C 46.941406 14.3125 48.683594 12.5 50.0625 10.4375 Z"></path>
+                                            </svg>
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                            </svg>
+                                        </a>-->
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <img alt="" class="object-cover w-full h-56  mx-auto mb-4 bg-center rounded-lg dark:bg-gray-500" src="/img/Nhlanhla web.jpg">
+                                <div class="flex flex-col items-center">
+                                    <h4 class="text-xl font-semibold">Nhlanhla Dlamini</h4>
+                                    <p class="text-sm dark:text-gray-400">Accountant</p>
+                                    <a href="mailto:nhlanhla.dlamini@cbreexcellerate.com" class="text-xs text-green-400 whitespace-nowrap">nhlanhla.dlamini@cbreexcellerate.com</a>
+                                    <p class="text-sm dark:text-gray-400">+268 7649 9215</p>
+                                    <div class="flex mt-2 space-x-2">
+                                       <!-- <a rel="noopener noreferrer" href="#" title="Twitter" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="currentColor" class="w-4 h-4">
+                                                <path d="M 50.0625 10.4375 C 48.214844 11.257813 46.234375 11.808594 44.152344 12.058594 C 46.277344 10.785156 47.910156 8.769531 48.675781 6.371094 C 46.691406 7.546875 44.484375 8.402344 42.144531 8.863281 C 40.269531 6.863281 37.597656 5.617188 34.640625 5.617188 C 28.960938 5.617188 24.355469 10.21875 24.355469 15.898438 C 24.355469 16.703125 24.449219 17.488281 24.625 18.242188 C 16.078125 17.8125 8.503906 13.71875 3.429688 7.496094 C 2.542969 9.019531 2.039063 10.785156 2.039063 12.667969 C 2.039063 16.234375 3.851563 19.382813 6.613281 21.230469 C 4.925781 21.175781 3.339844 20.710938 1.953125 19.941406 C 1.953125 19.984375 1.953125 20.027344 1.953125 20.070313 C 1.953125 25.054688 5.5 29.207031 10.199219 30.15625 C 9.339844 30.390625 8.429688 30.515625 7.492188 30.515625 C 6.828125 30.515625 6.183594 30.453125 5.554688 30.328125 C 6.867188 34.410156 10.664063 37.390625 15.160156 37.472656 C 11.644531 40.230469 7.210938 41.871094 2.390625 41.871094 C 1.558594 41.871094 0.742188 41.824219 -0.0585938 41.726563 C 4.488281 44.648438 9.894531 46.347656 15.703125 46.347656 C 34.617188 46.347656 44.960938 30.679688 44.960938 17.09375 C 44.960938 16.648438 44.949219 16.199219 44.933594 15.761719 C 46.941406 14.3125 48.683594 12.5 50.0625 10.4375 Z"></path>
+                                            </svg>
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                            </svg>
+                                        </a>-->
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <img alt="" class="object-cover w-full h-56  mx-auto mb-4 bg-center rounded-lg dark:bg-gray-500" src="/img/Place.jpg">
+                                <div class="flex flex-col items-center">
+                                    <h4 class="text-xl font-semibold">Manqoba Dlamini</h4>
+                                    <p class="text-sm dark:text-gray-400">Operations Manager</p>
+                                    <a href="mailto:Livingston.Dlamini@cbreexcellerate.com" class="text-xs text-green-400 whitespace-nowrap">manqoba.dlamini@cbreexcellerate.com</a>
+                                    <p class="text-sm dark:text-gray-400">+268 7642 0159</p>
+                                    <div class="flex mt-2 space-x-2">
+                                        <!--<a rel="noopener noreferrer" href="#" title="Twitter" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="currentColor" class="w-4 h-4">
+                                                <path d="M 50.0625 10.4375 C 48.214844 11.257813 46.234375 11.808594 44.152344 12.058594 C 46.277344 10.785156 47.910156 8.769531 48.675781 6.371094 C 46.691406 7.546875 44.484375 8.402344 42.144531 8.863281 C 40.269531 6.863281 37.597656 5.617188 34.640625 5.617188 C 28.960938 5.617188 24.355469 10.21875 24.355469 15.898438 C 24.355469 16.703125 24.449219 17.488281 24.625 18.242188 C 16.078125 17.8125 8.503906 13.71875 3.429688 7.496094 C 2.542969 9.019531 2.039063 10.785156 2.039063 12.667969 C 2.039063 16.234375 3.851563 19.382813 6.613281 21.230469 C 4.925781 21.175781 3.339844 20.710938 1.953125 19.941406 C 1.953125 19.984375 1.953125 20.027344 1.953125 20.070313 C 1.953125 25.054688 5.5 29.207031 10.199219 30.15625 C 9.339844 30.390625 8.429688 30.515625 7.492188 30.515625 C 6.828125 30.515625 6.183594 30.453125 5.554688 30.328125 C 6.867188 34.410156 10.664063 37.390625 15.160156 37.472656 C 11.644531 40.230469 7.210938 41.871094 2.390625 41.871094 C 1.558594 41.871094 0.742188 41.824219 -0.0585938 41.726563 C 4.488281 44.648438 9.894531 46.347656 15.703125 46.347656 C 34.617188 46.347656 44.960938 30.679688 44.960938 17.09375 C 44.960938 16.648438 44.949219 16.199219 44.933594 15.761719 C 46.941406 14.3125 48.683594 12.5 50.0625 10.4375 Z"></path>
+                                            </svg>
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                            </svg>
+                                        </a>-->
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <img alt="" class="object-cover w-full h-56  mx-auto mb-4 bg-center rounded-lg dark:bg-gray-500" src="/img/Tengetile web.jpg">
+                                <div class="flex flex-col items-center">
+                                    <h4 class="text-xl font-semibold">Tengetile Matsenjwa</h4>
+                                    <p class="text-sm dark:text-gray-400">Property Administrator</p>
+                                    <a href="mailto:tengetile.m@cbreexcellerate.com" class="text-xs text-green-400 whitespace-nowrap">tengetile.m@cbreexcellerate.com</a>
+
+                                    <div class="flex mt-2 space-x-2">
+                                       <!-- <a rel="noopener noreferrer" href="#" title="Twitter" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="currentColor" class="w-4 h-4">
+                                                <path d="M 50.0625 10.4375 C 48.214844 11.257813 46.234375 11.808594 44.152344 12.058594 C 46.277344 10.785156 47.910156 8.769531 48.675781 6.371094 C 46.691406 7.546875 44.484375 8.402344 42.144531 8.863281 C 40.269531 6.863281 37.597656 5.617188 34.640625 5.617188 C 28.960938 5.617188 24.355469 10.21875 24.355469 15.898438 C 24.355469 16.703125 24.449219 17.488281 24.625 18.242188 C 16.078125 17.8125 8.503906 13.71875 3.429688 7.496094 C 2.542969 9.019531 2.039063 10.785156 2.039063 12.667969 C 2.039063 16.234375 3.851563 19.382813 6.613281 21.230469 C 4.925781 21.175781 3.339844 20.710938 1.953125 19.941406 C 1.953125 19.984375 1.953125 20.027344 1.953125 20.070313 C 1.953125 25.054688 5.5 29.207031 10.199219 30.15625 C 9.339844 30.390625 8.429688 30.515625 7.492188 30.515625 C 6.828125 30.515625 6.183594 30.453125 5.554688 30.328125 C 6.867188 34.410156 10.664063 37.390625 15.160156 37.472656 C 11.644531 40.230469 7.210938 41.871094 2.390625 41.871094 C 1.558594 41.871094 0.742188 41.824219 -0.0585938 41.726563 C 4.488281 44.648438 9.894531 46.347656 15.703125 46.347656 C 34.617188 46.347656 44.960938 30.679688 44.960938 17.09375 C 44.960938 16.648438 44.949219 16.199219 44.933594 15.761719 C 46.941406 14.3125 48.683594 12.5 50.0625 10.4375 Z"></path>
+                                            </svg>
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                            </svg>
+                                      
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                        </a>-->
+
+                                    </div>
+                                </div>
+                            </div>
+							
+							      <div class="space-y-4">
+                                <img alt="" class="object-cover w-full h-56  mx-auto mb-4 bg-center rounded-lg dark:bg-gray-500" src="/img/Tengetile web.jpg">
+                                <div class="flex flex-col items-center">
+                                    <h4 class="text-xl font-semibold">Tengetile Matsenjwa</h4>
+                                    <p class="text-sm dark:text-gray-400">Property Administrator</p>
+                                    <a href="mailto:tengetile.m@cbreexcellerate.com" class="text-xs text-green-400 whitespace-nowrap">tengetile.m@cbreexcellerate.com</a>
+
+                                    <div class="flex mt-2 space-x-2">
+                                       <!-- <a rel="noopener noreferrer" href="#" title="Twitter" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="currentColor" class="w-4 h-4">
+                                                <path d="M 50.0625 10.4375 C 48.214844 11.257813 46.234375 11.808594 44.152344 12.058594 C 46.277344 10.785156 47.910156 8.769531 48.675781 6.371094 C 46.691406 7.546875 44.484375 8.402344 42.144531 8.863281 C 40.269531 6.863281 37.597656 5.617188 34.640625 5.617188 C 28.960938 5.617188 24.355469 10.21875 24.355469 15.898438 C 24.355469 16.703125 24.449219 17.488281 24.625 18.242188 C 16.078125 17.8125 8.503906 13.71875 3.429688 7.496094 C 2.542969 9.019531 2.039063 10.785156 2.039063 12.667969 C 2.039063 16.234375 3.851563 19.382813 6.613281 21.230469 C 4.925781 21.175781 3.339844 20.710938 1.953125 19.941406 C 1.953125 19.984375 1.953125 20.027344 1.953125 20.070313 C 1.953125 25.054688 5.5 29.207031 10.199219 30.15625 C 9.339844 30.390625 8.429688 30.515625 7.492188 30.515625 C 6.828125 30.515625 6.183594 30.453125 5.554688 30.328125 C 6.867188 34.410156 10.664063 37.390625 15.160156 37.472656 C 11.644531 40.230469 7.210938 41.871094 2.390625 41.871094 C 1.558594 41.871094 0.742188 41.824219 -0.0585938 41.726563 C 4.488281 44.648438 9.894531 46.347656 15.703125 46.347656 C 34.617188 46.347656 44.960938 30.679688 44.960938 17.09375 C 44.960938 16.648438 44.949219 16.199219 44.933594 15.761719 C 46.941406 14.3125 48.683594 12.5 50.0625 10.4375 Z"></path>
+                                            </svg>
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                            </svg>
+                                      
+                                        </a>
+                                        <a rel="noopener noreferrer" href="#" title="LinkedIn" class="dark:text-gray-400">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 32 32" class="w-4 h-4">
+                                                <path d="M8.268 28h-5.805v-18.694h5.805zM5.362 6.756c-1.856 0-3.362-1.538-3.362-3.394s1.505-3.362 3.362-3.362 3.362 1.505 3.362 3.362c0 1.856-1.506 3.394-3.362 3.394zM29.994 28h-5.792v-9.1c0-2.169-0.044-4.95-3.018-4.95-3.018 0-3.481 2.356-3.481 4.794v9.256h-5.799v-18.694h5.567v2.55h0.081c0.775-1.469 2.668-3.019 5.492-3.019 5.875 0 6.955 3.869 6.955 8.894v10.269z"></path>
+                                        </a>-->
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto">
+            <img src="./img/cbre-slogan.png" class="w-screen" alt="">
+        </div>
+    </main>
+    <?php include_once('./include/footer.php') ?>;
+</body>

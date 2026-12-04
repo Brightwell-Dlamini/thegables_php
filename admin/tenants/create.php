@@ -1,0 +1,194 @@
+<?php
+require_once __DIR__ . '/../_bootstrap.php';
+admin_require_login();
+require_once __DIR__ . '/_helpers.php';
+
+$errors = [];
+$old = [
+    'tenant_name'  => '',
+    'logo'         => '',
+    'store_number' => '',
+    'category'     => '',
+    'contact'      => '',
+    'email'        => '',
+];
+
+$categories = get_categories($conn);
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify();
+
+    $old = [
+        'tenant_name'  => trim($_POST['tenant_name'] ?? ''),
+        'logo'         => '',
+        'store_number' => trim($_POST['store_number'] ?? ''),
+        'category'     => trim($_POST['category'] ?? ''),
+        'contact'      => trim($_POST['contact'] ?? ''),
+        'email'        => trim($_POST['email'] ?? ''),
+    ];
+
+    $errors = validate_tenant_input($old);
+
+    // Handle logo upload
+    $newLogo = null;
+    try {
+        $newLogo = handle_tenant_logo_upload($_FILES['logo'] ?? null, null);
+    } catch (Exception $ex) {
+        $errors['logo'] = $ex->getMessage();
+    }
+
+    if (empty($errors)) {
+        $stmt = $conn->prepare("
+            INSERT INTO tenants (tenant_name, logo, store_number, category, contact, email)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ");
+        $logo = $newLogo ?: '';
+        $stmt->bind_param(
+            'ssssss',
+            $old['tenant_name'], $logo, $old['store_number'],
+            $old['category'], $old['contact'], $old['email']
+        );
+
+        if ($stmt->execute()) {
+            $stmt->close();
+            redirect(
+                ADMIN_URL . '/tenants/index.php',
+                'Tenant "' . $old['tenant_name'] . '" created.',
+                'success'
+            );
+        } else {
+            $errors['general'] = 'Database error: ' . $stmt->error;
+            $stmt->close();
+        }
+    }
+}
+
+$pageTitle = 'New Tenant';
+$activeNav = 'tenants';
+require __DIR__ . '/../_layout.php';
+?>
+
+<div class="max-w-4xl">
+
+    <div class="mb-6">
+        <a href="<?= ADMIN_URL ?>/tenants/index.php"
+           class="text-sm text-gray-500 hover:text-gray-900 transition">
+            ← Back to Tenants
+        </a>
+    </div>
+
+    <?php if (!empty($errors['general'])): ?>
+        <div class="mb-6 px-4 py-3 rounded-lg bg-red-50 text-red-800 border border-red-200 text-sm">
+            <?= e($errors['general']) ?>
+        </div>
+    <?php endif; ?>
+
+    <form method="POST" enctype="multipart/form-data"
+          class="bg-white rounded-xl border border-gray-100 shadow-sm p-8 space-y-6">
+        <?= csrf_field() ?>
+
+        <div>
+            <label for="tenant_name" class="block text-sm font-medium text-gray-700 mb-1.5">
+                Store name <span class="text-red-500">*</span>
+            </label>
+            <input type="text" id="tenant_name" name="tenant_name" required
+                   value="<?= e($old['tenant_name']) ?>"
+                   class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900
+                          focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none
+                          <?= isset($errors['tenant_name']) ? 'border-red-400' : '' ?>">
+            <?php if (isset($errors['tenant_name'])): ?>
+                <p class="mt-1 text-xs text-red-600"><?= e($errors['tenant_name']) ?></p>
+            <?php endif; ?>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="category" class="block text-sm font-medium text-gray-700 mb-1.5">
+                    Category <span class="text-red-500">*</span>
+                </label>
+                <select id="category" name="category" required
+                        class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 bg-white
+                               focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none
+                               <?= isset($errors['category']) ? 'border-red-400' : '' ?>">
+                    <option value="">— Select a category —</option>
+                    <?php foreach ($categories as $cat): ?>
+                        <option value="<?= (int)$cat['id'] ?>" <?= $old['category'] === (string)$cat['id'] ? 'selected' : '' ?>>
+                            <?= e($cat['category_name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+                <?php if (isset($errors['category'])): ?>
+                    <p class="mt-1 text-xs text-red-600"><?= e($errors['category']) ?></p>
+                <?php endif; ?>
+            </div>
+
+            <div>
+                <label for="store_number" class="block text-sm font-medium text-gray-700 mb-1.5">Store number</label>
+                <input type="text" id="store_number" name="store_number"
+                       value="<?= e($old['store_number']) ?>"
+                       placeholder="e.g. G12, 04, Office 05"
+                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none
+                              <?= isset($errors['store_number']) ? 'border-red-400' : '' ?>">
+                <?php if (isset($errors['store_number'])): ?>
+                    <p class="mt-1 text-xs text-red-600"><?= e($errors['store_number']) ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label for="contact" class="block text-sm font-medium text-gray-700 mb-1.5">Contact number</label>
+                <input type="text" id="contact" name="contact"
+                       value="<?= e($old['contact']) ?>"
+                       placeholder="+268 XXXX XXXX"
+                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none
+                              <?= isset($errors['contact']) ? 'border-red-400' : '' ?>">
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+                <input type="email" id="email" name="email"
+                       value="<?= e($old['email']) ?>"
+                       placeholder="store@example.com or N/A"
+                       class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none
+                              <?= isset($errors['email']) ? 'border-red-400' : '' ?>">
+                <?php if (isset($errors['email'])): ?>
+                    <p class="mt-1 text-xs text-red-600"><?= e($errors['email']) ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <div>
+            <label for="logo" class="block text-sm font-medium text-gray-700 mb-1.5">
+                Store logo <span class="text-gray-400 font-normal">— optional, max 3MB</span>
+            </label>
+            <input type="file" id="logo" name="logo" accept="image/*"
+                   class="block w-full text-sm text-gray-700 file:mr-4 file:py-2 file:px-4
+                          file:rounded-lg file:border-0 file:bg-gray-100 hover:file:bg-gray-200
+                          file:text-sm file:font-medium file:text-gray-900 cursor-pointer
+                          <?= isset($errors['logo']) ? 'border border-red-400 rounded-lg p-2' : '' ?>">
+            <?php if (isset($errors['logo'])): ?>
+                <p class="mt-1 text-xs text-red-600"><?= e($errors['logo']) ?></p>
+            <?php endif; ?>
+            <p class="mt-1 text-xs text-gray-500">JPG, PNG, GIF, WebP, or SVG. Recommended: horizontal logo, 300×150px or larger, transparent background.</p>
+        </div>
+
+        <div class="pt-4 border-t border-gray-100 flex items-center justify-between">
+            <a href="<?= ADMIN_URL ?>/tenants/index.php"
+               class="text-sm text-gray-500 hover:text-gray-900 transition">
+                Cancel
+            </a>
+            <button type="submit"
+                    class="px-6 py-2.5 bg-gradient-to-r from-green-700 to-emerald-600 hover:from-green-800
+                           hover:to-emerald-700 text-white font-semibold rounded-lg text-sm
+                           shadow-sm hover:shadow-md transition">
+                Create Tenant
+            </button>
+        </div>
+    </form>
+</div>
+
+<?php require __DIR__ . '/../_layout_end.php'; ?>
