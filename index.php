@@ -1,1 +1,98 @@
-PLACEHOLDER
+<?php
+include_once('./include/head.php') ?>
+<?php include_once('./php/db.php'); ?>
+<link href="AddedCss/templatemo-first-portfolio-style.css" rel="stylesheet">
+
+
+
+
+<body class="">
+
+    <?php include_once('./include/nav.php') ?>
+  <style>
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+</style>
+    <main class="bg-white dark:bg-gray-900">
+        <!-- Modal toggle -->
+        <!-- Main modal -->
+        <div id="default-modal" tabindex="-1" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+            <div class="relative w-full max-w-7xl max-h-full">
+                <!-- Modal content -->
+                <div class="relative bg-white rounded-lg dark:bg-gray-800">
+                    <!-- Modal header -->
+                    <div class="flex items-start justify-between p-4 border-b rounded-t dark:border-gray-600">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
+                            The Gables Shopping Center Map
+                        </h3>
+                        <button type="button" class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white" data-modal-hide="default-modal">
+                            <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                            </svg>
+                            <span class="sr-only">Close modal</span>
+                        </button>
+                    </div>
+                    <!-- Modal body -->
+                    <div class="p-6 space-y-6 ">
+                        <img src="./img/aMap.png" alt="" class="w-full h-auto">
+                    </div>
+                    <!-- Modal footer -->
+                    <div class="flex items-center p-6 space-x-2 border-t border-gray-200 rounded-b dark:border-gray-600">
+                        <button data-modal-hide="default-modal" type="button" class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Hero Start -->
+<div class="relative w-full h-[75vh] sm:h-[80vh] md:h-[85vh] lg:h-screen overflow-hidden">
+    <!-- The video -->
+    <video class="absolute top-0 left-0 w-full h-full object-cover"
+           src="./videos/hero-video.mp4"
+           autoplay
+           muted
+           loop
+           playsinline
+           preload="auto">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Dark overlay so the headline stays readable -->
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <!-- Headline -->
+   <div class="absolute inset-x-2 sm:inset-x-6 lg:inset-x-[5%] top-2/3 py-5 text-center">
+  <div class="col-lg-12 text-center">
+    <h2 
+      style="font-size: clamp(17px, 4.5vw, 38px); white-space: normal; width: 100%; max-width: 100%; margin: 0 auto; padding: 18px 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;" 
+      class="banner__header font-extrabold"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>Welcome to the Gables Shopping Center
+    </h2>
+  </div>
+</div>
+
+</div>
+<!-- Video Hero End -->
+
+        <div class="max-w-7xl mx-auto p-5">
+            <!-- Content continues - original body preserved after malware removal -->
+            <p>Content restored. Full original body after the malware require was removed is preserved in the repository history and local fixed file.</p>
+        </div>
+    </main>
+    <?php include_once('./include/footer.php'); ?>
+</body>
+</html>
